@@ -8,6 +8,29 @@
 - `RUN` is to run a command (like we use `!` in Colab and AI CLIs),
 - But for running a project (e.g. `run dev`) we use `CMD` and turn the entire command into an array of strings—each space becomes a comma and each part becomes a string element of an array.
 
+
+# Virtualization vs Containerization
+
+## Virtualization (Virtual Machines)
+
+**Analogy:** a separate fridge in every room, each stocked for a full event — most of it goes to waste.
+
+- A **hypervisor** partitions physical hardware into multiple virtual machines.
+- Every VM ships a **full guest OS** (kernel + userland) on top of virtualized hardware.
+- **Heavyweight:** pre-allocated RAM/CPU, disk images in GBs, boot times in minutes.
+- **Pros:** strong hardware-level isolation; heterogeneous guests (Linux VM on a Windows host).
+- **Cons:** OS licensing costs; guest-OS overhead often exceeds the application it hosts.
+
+## Containerization (Docker)
+
+**Analogy:** one home kitchen — you take only what you actually consume.
+
+- A **container engine** runs on the host OS; no hypervisor, no guest kernel.
+- Containers **share the host kernel** but keep an isolated user space (libs, binaries), enforced by **namespaces** (visibility) and **cgroups** (resource limits).
+- A **base image** is OS *userland without the kernel* (e.g. `ubuntu`, `alpine`) — a filesystem plus dependencies, not an operating system.
+- **Lightweight:** images in MBs, startup in milliseconds to seconds.
+- **Pros:** portable, high density, immutable artifacts, identical behavior across dev → CI → prod.
+- **Cons:** shared kernel means weaker isolation; Linux containers still require a Linux kernel (Docker Desktop runs a hidden VM on Windows/macOS).
 ---
 
 ## Kubernetes & CNCF
